@@ -113,12 +113,14 @@ h1 {
   letter-spacing: 0.5px;
 }
 
+/* Recipient view */
+
 body.recipient-view .sender-controls {
   display: none !important;
 }
 
 body.recipient-view .share-invitation {
-  display: block;
+  display: block !important;
 }
 
 body.recipient-view .sender-controls.show {
@@ -128,6 +130,8 @@ body.recipient-view .sender-controls.show {
 body.recipient-view .share-invitation.hide {
   display: none !important;
 }
+
+/* Full-screen confetti */
 
 .confetti-container {
   position: fixed;
