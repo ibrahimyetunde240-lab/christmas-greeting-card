@@ -4,20 +4,41 @@ const senderDisplay = document.querySelector(".sender-name");
 const sendButton = document.getElementById("send-card");
 const shareButton = document.getElementById("share-card");
 const copyButton = document.getElementById("copy-link");
+const becomeSenderButton = document.getElementById("become-sender");
+const senderControls = document.getElementById("sender-controls");
+const shareInvitation = document.getElementById("share-invitation");
 const confirmationMessage = document.getElementById("confirmation-message");
 const confettiContainer = document.getElementById("confetti-container");
-
-senderInput.addEventListener("input", function() {
-  senderDisplay.textContent = senderInput.value.trim() || "Your Name";
-});
 
 const params = new URLSearchParams(window.location.search);
 const sharedName = params.get("from");
 
-if (sharedName) {
-  senderInput.value = sharedName;
-  senderDisplay.textContent = sharedName;
+if (sharedName && sharedName.trim() !== "") {
+  document.body.classList.add("recipient-view");
+
+  senderDisplay.textContent = sharedName.trim();
+
+  senderControls.style.setProperty("display", "none", "important");
+  shareInvitation.style.setProperty("display", "block", "important");
+
+  showConfetti();
 }
+
+senderInput.addEventListener("input", function () {
+  senderDisplay.textContent = senderInput.value.trim() || "Your Name";
+});
+
+becomeSenderButton.addEventListener("click", function () {
+  senderControls.style.setProperty("display", "block", "important");
+  shareInvitation.style.setProperty("display", "none", "important");
+
+  senderControls.classList.add("show");
+  shareInvitation.classList.add("hide");
+
+  senderInput.value = "";
+  senderDisplay.textContent = "Your Name";
+  confirmationMessage.textContent = "";
+});
 
 function getCardLink() {
   const senderName = senderInput.value.trim();
@@ -47,7 +68,7 @@ function showConfetti() {
 
     confettiContainer.appendChild(piece);
 
-    piece.addEventListener("animationend", function() {
+    piece.addEventListener("animationend", function () {
       piece.remove();
     });
   }
@@ -59,7 +80,8 @@ async function shareCard(message) {
   if (!link) return;
 
   if (!navigator.share) {
-    confirmationMessage.textContent = "Sharing is not supported by this browser. Please use Copy Link.";
+    confirmationMessage.textContent =
+      "Sharing is not supported by this browser. Please use Copy Link.";
     return;
   }
 
@@ -70,25 +92,28 @@ async function shareCard(message) {
       url: link
     });
 
-    confirmationMessage.textContent = "Your Christmas message has been sent!";
+    confirmationMessage.textContent =
+      "Your Christmas greeting has been shared!";
+
     showConfetti();
 
   } catch (error) {
     if (error.name !== "AbortError") {
-      confirmationMessage.textContent = "Unable to share your card. Please try again.";
+      confirmationMessage.textContent =
+        "Unable to share your card. Please try again.";
     }
   }
 }
 
-sendButton.addEventListener("click", function() {
+sendButton.addEventListener("click", function () {
   shareCard("Sending you warm Christmas wishes!");
 });
 
-shareButton.addEventListener("click", function() {
+shareButton.addEventListener("click", function () {
   shareCard("Share this beautiful Christmas greeting with your loved ones!");
 });
 
-copyButton.addEventListener("click", async function() {
+copyButton.addEventListener("click", async function () {
   const link = getCardLink();
 
   if (!link) return;
@@ -96,10 +121,13 @@ copyButton.addEventListener("click", async function() {
   try {
     await navigator.clipboard.writeText(link);
 
-    confirmationMessage.textContent = "Your Christmas card link has been copied!";
+    confirmationMessage.textContent =
+      "Your Christmas card link has been copied!";
+
     showConfetti();
 
   } catch (error) {
-    confirmationMessage.textContent = "Unable to copy the link. Please try again.";
+    confirmationMessage.textContent =
+      "Unable to copy the link. Please try again.";
   }
 });
