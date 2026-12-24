@@ -1,0 +1,159 @@
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #12372a;
+  padding: 40px;
+  text-align: center;
+}
+
+.card {
+  background-color: #fffaf0;
+  max-width: 450px;
+  padding: 40px;
+  margin: 0 auto;
+  border-radius: 15px;
+  border: 3px solid #d4af37;
+  box-shadow: 0 4px 12px #081f18;
+}
+
+.season {
+  color: #b8860b;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 0.85em;
+}
+
+h1 {
+  color: #b22222;
+  font-size: 2.2em;
+}
+
+.message {
+  color: #315c43;
+  font-size: 1.1em;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.sender-message {
+  color: #805020;
+  font-style: italic;
+}
+
+.sender-name {
+  color: #b22222;
+  font-size: 1.3em;
+  font-weight: bold;
+}
+
+.sender-form {
+  margin-top: 25px;
+}
+
+.sender-form label {
+  display: block;
+  color: #315c43;
+  margin-bottom: 10px;
+}
+
+.sender-form input {
+  padding: 10px;
+  border: 1px solid #b22222;
+  border-radius: 5px;
+  font-size: 1em;
+}
+
+.card-links {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-links button,
+.share-invitation button {
+  background-color: #b22222;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 5px;
+  font-size: 1em;
+  cursor: pointer;
+}
+
+.card-links button:hover,
+.share-invitation button:hover {
+  background-color: #315c43;
+}
+
+.share-invitation {
+  display: none;
+  margin-top: 30px;
+  color: #315c43;
+  line-height: 1.6;
+}
+
+.confirmation-message {
+  color: #315c43;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+.footer {
+  color: #805020;
+  margin-top: 25px;
+  font-style: italic;
+}
+
+.watermark {
+  color: #967b65;
+  font-size: 0.75em;
+  font-style: italic;
+  margin-top: 30px;
+  letter-spacing: 0.5px;
+}
+
+body.recipient-view .sender-controls {
+  display: none !important;
+}
+
+body.recipient-view .share-invitation {
+  display: block;
+}
+
+body.recipient-view .sender-controls.show {
+  display: block !important;
+}
+
+body.recipient-view .share-invitation.hide {
+  display: none !important;
+}
+
+.confetti-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 15px;
+  animation: confetti-fall 4s linear forwards;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+  }
+}
