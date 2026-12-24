@@ -105,16 +105,6 @@ h1 {
   font-style: italic;
 }
 
-.watermark {
-  color: #967b65;
-  font-size: 0.75em;
-  font-style: italic;
-  margin-top: 30px;
-  letter-spacing: 0.5px;
-}
-
-/* Recipient view */
-
 body.recipient-view .sender-controls {
   display: none !important;
 }
@@ -130,8 +120,6 @@ body.recipient-view .sender-controls.show {
 body.recipient-view .share-invitation.hide {
   display: none !important;
 }
-
-/* Full-screen confetti */
 
 .confetti-container {
   position: fixed;
